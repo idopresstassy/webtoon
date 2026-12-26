@@ -31,8 +31,10 @@ type WorkRow = { id: string; slug: string; title: string; genre: string; descrip
 type EpisodeRow = { id: string; webtoon_id: string; episode_number: number; title: string; is_published: boolean; viewer_mode?: "scroll" | "swipe" | "both" | null; reading_direction?: "ltr" | "rtl" | null };
 type ReadingEvent = { id: string; webtoon_id: string; episode_id: string; visitor_id: string | null; user_id: string | null; created_at: string; episodes: { title: string; episode_number: number; webtoons: { title: string; genre: string } | null } | null };
 
+const WEBTOON_CDN_BASE = (import.meta.env.VITE_WEBTOON_CDN_BASE ?? "https://koreawebtoon-assets.pages.dev").replace(/\/+$/, "");
+
 function publicAssetUrl(path: string | null) {
-  return path ? supabase.storage.from("webtoon-assets").getPublicUrl(path).data.publicUrl : null;
+  return path ? `${WEBTOON_CDN_BASE}/${path.split("/").map(encodeURIComponent).join("/")}` : null;
 }
 
 function toWork(work: WorkRow, episodeCount = 0): AdminWork {

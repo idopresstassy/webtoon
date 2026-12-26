@@ -7,9 +7,11 @@ type ImageRow = { id: string; episode_id: string; storage_path: string; sort_ord
 export type PublicEpisode = { id: string; webtoonId: string; episodeNumber: number; title: string; publishedAt: string | null; viewerMode: "scroll" | "swipe" | "both"; readingDirection: "ltr" | "rtl" };
 export type PublicWork = { id: string; slug: string; title: string; genre: string; description: string; thumbnailUrl: string | null; latestEpisode: PublicEpisode | null; publishedAt: string | null };
 
+const WEBTOON_CDN_BASE = (import.meta.env.VITE_WEBTOON_CDN_BASE ?? "https://koreawebtoon-assets.pages.dev").replace(/\/+$/, "");
+
 function publicAssetUrl(path: string | null) {
   if (!path) return null;
-  return supabase.storage.from("webtoon-assets").getPublicUrl(path).data.publicUrl;
+  return `${WEBTOON_CDN_BASE}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 function toEpisode(row: EpisodeRow): PublicEpisode {
